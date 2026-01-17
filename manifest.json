@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "VnExpress Blind Reader Agent",
+  "version": "1.0.0",
+  "description": "Voice-controlled assistant for reading VnExpress articles describes images using AI.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://vnexpress.net/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Blind Reader Settings"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://vnexpress.net/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["content.js", "styles.css"],
+      "matches": ["https://vnexpress.net/*"]
+    }
+  ]
+}

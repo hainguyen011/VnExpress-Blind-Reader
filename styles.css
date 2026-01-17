@@ -1,0 +1,9 @@
+/* UI Styles */
+#blind-reader-mic:hover {
+    transform: scale(1.1);
+}
+
+.blind-reader-highlight {
+    border: 3px solid #ffeb3b !important;
+    background-color: rgba(255, 235, 59, 0.2) !important;
+}
